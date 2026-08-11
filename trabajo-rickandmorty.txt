@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <!-- <button onclick="conseguirAPI()">Ver api</button> -->
+        <button onclick="anteriores()">Anterior</button>
+        <button onclick="siguientes()">Siguiente</button>
+    </div>
+    <hr>
+    <div id="contenedor"></div>
+    
+
+    <script>
+        let numeroPagina = 1
+        async function conseguirAPI() {
+            try {
+                const laAPI = await fetch("https://rickandmortyapi.com/api/character");
+                const esperaLaAPI = await laAPI.json();
+                let strcharacter = "";
+                
+                esperaLaAPI.results.forEach(character => {
+                    strcharacter += `
+                        <div class="tarjeta">
+                            <img src="${character.image}" alt="${character.name}" />
+                            <h2>${character.name}</h2>
+                            <p>id del personaje: ${character.id}</p>
+                            <p>genero del personaje: ${character.gender}</p>
+                            <p>estado del personaje: ${character.status}</p>
+                            <p>especie del personaje: ${character.species}</p>
+                            <p>tipo de personaje: ${character.type}</p>
+                            <p><a href=${character.url}>ir a informacion solo de este chabon</a></p>
+                            <a href='https://rickandmortyapi.com/api/character/avatar/${character.id}.jpeg'>ir a la imagen del chabon</a>
+                        </div>
+                    `;
+                    
+                });
+
+                document.getElementById("contenedor").innerHTML = strcharacter;
+            } catch (error) {
+                
+                console.error("Error al obtener los datos");
+            }
+        }
+        
+        conseguirAPI();
+
+        async function anteriores() {
+            if(numeroPagina>1){
+            numeroPagina--
+            try {
+                
+                const laAPI = await fetch("https://rickandmortyapi.com/api/character/?page=" + numeroPagina);
+                const esperaLaAPI = await laAPI.json();
+                let strcharacter = "";
+                
+                
+                esperaLaAPI.results.forEach(character => {
+                    strcharacter += `
+                        <div class="tarjeta">
+                            <img src="${character.image}" alt="${character.name}" />
+                            <h2>${character.name}</h2>
+                            <p>id del personaje: ${character.id}</p>
+                            <p>genero del personaje: ${character.gender}</p>
+                            <p>estado del personaje: ${character.status}</p>
+                            <p>especie del personaje: ${character.species}</p>
+                            <p>tipo de personaje: ${character.type}</p>
+                            <p><a href=${character.url}>ir a informacion solo de este chabon</a></p>
+                            <a href='https://rickandmortyapi.com/api/character/avatar/${character.id}.jpeg'>ir a la imagen del chabon</a>
+                        </div>
+                    `;
+                });
+
+                document.getElementById("contenedor").innerHTML = strcharacter;
+            } catch (error) {
+                
+                console.error("Error al obtener los datos");
+            }
+        }
+        }
+
+                async function siguientes() {
+                    if(numeroPagina<42){
+            numeroPagina++
+            try {
+                const laAPI = await fetch("https://rickandmortyapi.com/api/character/?page=" + numeroPagina);
+                const esperaLaAPI = await laAPI.json();
+                let strcharacter = "";
+                
+                
+                esperaLaAPI.results.forEach(character => {
+                    strcharacter += `
+                        <div class="tarjeta">
+                            <img src="${character.image}" alt="${character.name}" />
+                            <h2>${character.name}</h2>
+                            <p>id del personaje: ${character.id}</p>
+                            <p>genero del personaje: ${character.gender}</p>
+                            <p>estado del personaje: ${character.status}</p>
+                            <p>especie del personaje: ${character.species}</p>
+                            <p>tipo de personaje: ${character.type}</p>
+                            <p><a href=${character.url}>ir a informacion solo de este personaje</a></p>
+                            <a href='https://rickandmortyapi.com/api/character/avatar/${character.id}.jpeg'>ir a la imagen del personaje</a>
+                        </div>
+                    `;
+                });
+
+                document.getElementById("contenedor").innerHTML = strcharacter;
+            } catch (error) {
+                
+                console.error("Error al obtener los datos");
+            }
+        }
+        }
+    </script>
+</body>
+</html>
